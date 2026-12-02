@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime # 日付を扱うためのライブラリ
 
 app = Flask(__name__)
 
@@ -102,9 +103,41 @@ def uranai_play():
     # <input type="date" id="birthday" name="birthday">
     birthday = request.form.get("birthday", "")
 
+    # 生年月日を日付に変換する（未入力や不正な日付の場合は None にする）
+    try:
+        birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+    except ValueError:
+        birth_date = None
+
+    # 占い処理
+    if not name or birth_date is None:
+        uranai_rank = 1
+        result_message = "入力不備で占えませんでした"
+    else:
+        # 現在日付と生年月日をyyyyMMdd形式の数値にする
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+
+        results_table = [5, 1, 3, 2, 4]
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        uranai_rank = results_table[index]
+
+        if uranai_rank == 5:
+            result_message = "満月の日。思い切って動くほど、うまくいきます。"
+        elif uranai_rank == 4:
+            result_message = "もうすぐ満月。誰かに声をかけると良いことがありそうです。"
+        elif uranai_rank == 3:
+            result_message = "半月の日。いつものペースで過ごすのがいちばんです。"
+        elif uranai_rank == 2:
+            result_message = "三日月の日。出かける前に持ち物をもう一度確認しましょう。"
+        else:
+            result_message = "新月から間もない細い月。今日は早めに休んで力をためましょう。"
+
     return render_template('uranai_play.html',
                            name=name,
-                           birthday=birthday)
+                           uranai_rank=uranai_rank,
+                           result_message=result_message)
 
 
 if __name__ == '__main__':
