@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月あかり占い</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <div class="moon moon-3" aria-hidden="true"></div>
+    <h1>月あかり占い</h1>
+    <p class="lead">今日のあなたの運勢を、月の満ち欠けで占います。</p>
+    <form action="/uranai/play" method="POST">
+      <label for="name">名前</label>
+      <input type="text" id="name" name="name">
+      <label for="birthday">生年月日</label>
+      <input type="date" id="birthday" name="birthday">
+      <button type="submit">占う</button>
+    </form>
+    <a href="/">トップへ戻る</a>
+  </main>
+</body>
+</html>
