@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月あかり占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <div class="moon moon-{{ uranai_rank }}" aria-hidden="true"></div>
+    <h1>{% if name %}{{ name }}さんの今日の運勢{% else %}今日の運勢{% endif %}</h1>
+    <p class="rank">5段階中 <strong>{{ uranai_rank }}</strong></p>
+    <p class="message">{{ result_message }}</p>
+    <button type="button" onclick="window.history.back();">戻る</button>
+  </main>
+</body>
+</html>
